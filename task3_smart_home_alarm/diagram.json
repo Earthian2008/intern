@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "author": "Abishek.JS (250801009)",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 120,
+      "left": 180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-slide-switch",
+      "id": "mode_switch",
+      "top": -40,
+      "left": 80,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pir-motion-sensor",
+      "id": "pir1",
+      "top": -70,
+      "left": 240,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "door_btn",
+      "top": -40,
+      "left": 410,
+      "attrs": { "color": "blue", "label": "Door Reed" }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "reset_btn",
+      "top": -40,
+      "left": 540,
+      "attrs": { "color": "yellow", "label": "Reset Alarm" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "status_led",
+      "top": 360,
+      "left": 140,
+      "attrs": { "color": "green", "label": "Armed" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_status",
+      "top": 420,
+      "left": 140,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "alert_led",
+      "top": 360,
+      "left": 260,
+      "attrs": { "color": "red", "label": "Intrusion" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_alert",
+      "top": 420,
+      "left": 260,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzzer1",
+      "top": 340,
+      "left": 380,
+      "attrs": { "volume": "0.8" }
+    }
+  ],
+  "connections": [
+    [ "mode_switch:1", "uno:GND.1", "black", [ "v20", "h190" ] ],
+    [ "mode_switch:2", "uno:2", "purple", [ "v40", "h240" ] ],
+    [ "mode_switch:3", "uno:5V", "red", [ "v30", "h160" ] ],
+
+    [ "pir1:VCC", "uno:5V", "red", [ "v0" ] ],
+    [ "pir1:GND", "uno:GND.1", "black", [ "v0" ] ],
+    [ "pir1:OUT", "uno:3", "orange", [ "v40", "h90" ] ],
+
+    [ "door_btn:1.l", "uno:4", "blue", [ "v60", "h-60" ] ],
+    [ "door_btn:2.l", "uno:GND.1", "black", [ "v50", "h-120" ] ],
+
+    [ "reset_btn:1.l", "uno:5", "gold", [ "v70", "h-190" ] ],
+    [ "reset_btn:2.l", "uno:GND.1", "black", [ "v60", "h-250" ] ],
+
+    [ "uno:6", "status_led:A", "green", [ "v-20", "h-180" ] ],
+    [ "status_led:C", "r_status:1", "black", [ "v0" ] ],
+    [ "r_status:2", "uno:GND.2", "black", [ "v20", "h150" ] ],
+
+    [ "uno:7", "alert_led:A", "red", [ "v-30", "h-60" ] ],
+    [ "alert_led:C", "r_alert:1", "black", [ "v0" ] ],
+    [ "r_alert:2", "uno:GND.2", "black", [ "v20", "h50" ] ],
+
+    [ "uno:8", "buzzer1:2", "magenta", [ "v-40", "h80" ] ],
+    [ "buzzer1:1", "uno:GND.3", "black", [ "v20", "h-60" ] ]
+  ],
+  "dependencies": {}
+}

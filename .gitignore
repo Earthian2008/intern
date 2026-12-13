@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Keil C51 / SDCC / 8051 build artifacts
+*.obj
+*.lst
+*.m51
+*.hex
+*.ihx
+*.lk
+*.map
+*.mem
+*.rel
+*.rst
+*.sym
+*.asm
+*.lnp
+*.plg
+*.uvopt
+*.uvproj.bak
+*.build_log.htm
+
+# OS / Editor
+.DS_Store
+Thumbs.db
